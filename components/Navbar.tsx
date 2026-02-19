@@ -17,9 +17,12 @@ export function Navbar() {
     }, []);
 
     const navLinks = [
-        { label: "Services", href: "#services" },
-        { label: "Work", href: "#work" },
         { label: "About", href: "#about" },
+        { label: "Projects", href: "#work" },
+        { label: "Experience", href: "#about" },
+        { label: "Skills", href: "#skills" },
+        { label: "Tools", href: "#tools" },
+        { label: "Contact", href: "#contact" },
     ];
 
     return (
@@ -36,48 +39,28 @@ export function Navbar() {
                 )}
             >
                 <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
-                    {/* Left nav links */}
+                    {/* Brand (Left) */}
+                    <a href="#" className="no-underline z-50">
+                        <h1 className="font-serif text-xl font-bold tracking-tight text-zinc-900 md:text-2xl">
+                            Shubham Jagtap
+                            <span className="block text-xs font-sans font-normal tracking-[0.2em] uppercase text-zinc-500 mt-0.5">
+                                Brand & Digital Marketing
+                            </span>
+                        </h1>
+                    </a>
+
+                    {/* Nav Links (Right) */}
                     <nav className="hidden items-center gap-1 md:flex">
                         {navLinks.map((link) => (
                             <a
                                 key={link.label}
                                 href={link.href}
-                                className="rounded-full px-4 py-2 text-sm font-medium text-zinc-600 transition-all duration-300 hover:bg-zinc-100 hover:text-zinc-900 no-underline"
+                                className="rounded-full px-4 py-2 text-xs font-medium text-zinc-600 transition-all duration-300 hover:bg-zinc-100 hover:text-zinc-900 no-underline"
                             >
                                 {link.label}
                             </a>
                         ))}
                     </nav>
-
-                    {/* Center brand */}
-                    <a
-                        href="#"
-                        className="absolute left-1/2 -translate-x-1/2 no-underline"
-                    >
-                        <h1 className="text-center font-serif text-xl font-bold tracking-tight text-zinc-900 md:text-2xl">
-                            Shubham Jagtap
-                            <span className="block text-xs font-sans font-normal tracking-[0.2em] uppercase text-zinc-500 mt-0.5">
-                                Digital Marketing
-                            </span>
-                        </h1>
-                    </a>
-
-                    {/* Right CTA */}
-                    <div className="hidden items-center gap-3 md:flex">
-                        <span className="inline-flex items-center gap-2 text-sm text-zinc-600">
-                            <span className="relative flex h-2.5 w-2.5">
-                                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
-                            </span>
-                            Available for projects
-                        </span>
-                        <LinkButton href="#contact" size="sm">
-                            Let&apos;s Begin
-                        </LinkButton>
-                        <LinkButton href="mailto:shubhammajagtap@gmail.com" variant="outline" size="sm">
-                            Book a Call
-                        </LinkButton>
-                    </div>
 
                     {/* Mobile hamburger */}
                     <button
@@ -111,15 +94,16 @@ export function Navbar() {
                             ))}
                             <div className="mt-6 flex flex-col gap-3">
                                 <LinkButton href="#contact" size="lg" onClick={() => setMobileOpen(false)}>
-                                    Let&apos;s Begin
+                                    Let&apos;s Connect
                                 </LinkButton>
                                 <LinkButton
-                                    href="mailto:shubhammajagtap@gmail.com"
+                                    href="https://www.linkedin.com/in/shubham-jagtap-5803632a9/"
                                     variant="outline"
                                     size="lg"
+                                    isExternal
                                     onClick={() => setMobileOpen(false)}
                                 >
-                                    Book a Call
+                                    View LinkedIn
                                 </LinkButton>
                             </div>
                         </nav>

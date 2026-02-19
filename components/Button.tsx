@@ -40,6 +40,7 @@ export function Button({
 interface LinkButtonProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
     variant?: "default" | "outline" | "ghost";
     size?: "default" | "sm" | "lg";
+    isExternal?: boolean;
 }
 
 export function LinkButton({
@@ -47,6 +48,7 @@ export function LinkButton({
     variant = "default",
     size = "default",
     className,
+    isExternal,
     ...props
 }: LinkButtonProps) {
     return (
@@ -64,6 +66,7 @@ export function LinkButton({
                 size === "lg" && "px-8 py-3.5 text-base",
                 className
             )}
+            {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             {...props}
         >
             {children}

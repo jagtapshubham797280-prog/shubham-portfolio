@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Navbar } from "@/components/Navbar";
 import { AboutModal } from "@/components/AboutModal";
+import CreativeWorkModal from "@/components/CreativeWorkModal";
 import { AnimatedSection, StaggerContainer } from "@/components/AnimatedSection";
 import { Badge } from "@/components/Badge";
 import { Button, LinkButton } from "@/components/Button";
@@ -15,98 +16,194 @@ import {
   MapPin,
   ExternalLink,
   ChevronDown,
+  Palette,
+  Megaphone,
+  Smartphone,
+  BarChart3,
+  Terminal,
+  FileText,
 } from "lucide-react";
+import NextImage from "next/image";
+import {
+  SiCanva,
+  SiFigma,
+  SiAffinity,
+  SiMeta,
+  SiLinkedin,
+  SiGoogleads,
+  SiInstagram,
+  SiFacebook,
+  SiX,
+  SiGooglesearchconsole,
+  SiGoogleadsense,
+  SiSemrush,
+  SiHubspot,
+} from "react-icons/si";
+import { VscVscode } from "react-icons/vsc";
+import { FaMicrosoft } from "react-icons/fa";
+import { Rocket } from "lucide-react"; // For Antigravity fallback
 
 const industries = [
-  { label: "Fintech", color: "#3b82f6" },
-  { label: "Ed/Fun Tech", color: "#8b5cf6" },
+  { label: "Ads", color: "#8b5cf6" },
   { label: "SaaS", color: "#ec4899" },
   { label: "AI", color: "#ef4444" },
-  { label: "Health", color: "#10b981" },
-  { label: "E-commerce", color: "#06b6d4" },
+  { label: "Martech", color: "#10b981" },
+  { label: "PR", color: "#06b6d4" },
 ];
 
 const projects = [
   {
-    title: "SaaS Product Launch Campaign",
-    category: "Performance Marketing",
-    gradient: "from-violet-500 via-purple-500 to-indigo-600",
-    icon: "🚀",
-    description: "Full-funnel campaign strategy with 3.2x ROAS across Meta & Google Ads",
+    title: "Hirex i",
+    category: "Brand Positioning & Digital Structuring",
+    image: "/hirexit_cropped.png",
+    description: "Developed and executed brand positioning, content strategy, and digital structure.",
+    url: "https://www.hirexit.com/",
+    gradient: "bg-gradient-to-br from-blue-900/90 via-slate-900/85 to-zinc-900/80",
   },
   {
-    title: "Fintech Brand Identity",
-    category: "Brand Strategy",
-    gradient: "from-emerald-400 via-teal-500 to-cyan-600",
-    icon: "💳",
-    description: "Complete brand positioning and visual identity for a payments startup",
+    title: "Hirex REC",
+    category: "Product Branding & Go To Market Execution",
+    image: "/hirex_ai_cropped.png",
+    description: "Product branding and go to market execution for an AI-powered recruitment platform.",
+    url: "https://hirexit.ai/",
+    gradient: "bg-gradient-to-br from-emerald-900/90 via-teal-900/85 to-zinc-900/80",
   },
   {
-    title: "SEO Growth Engine",
-    category: "SEO Optimization",
-    gradient: "from-orange-400 via-red-500 to-pink-600",
-    icon: "📈",
-    description: "Organic traffic increased 280% in 6 months through technical SEO & content",
-  },
-  {
-    title: "Social Media Overhaul",
-    category: "Social Media Marketing",
-    gradient: "from-blue-400 via-indigo-500 to-purple-600",
-    icon: "📱",
-    description: "Community-driven social strategy resulting in 150% engagement growth",
-  },
-  {
-    title: "Content Marketing Hub",
-    category: "Content Strategy",
-    gradient: "from-amber-400 via-yellow-500 to-orange-500",
-    icon: "✍️",
-    description: "Editorial calendar and content ecosystem for B2B SaaS brand",
-  },
-  {
-    title: "CRM & Email Automation",
-    category: "Email Marketing",
-    gradient: "from-pink-400 via-rose-500 to-red-500",
-    icon: "📧",
-    description: "Automated email flows generating 45% higher conversion rates",
+    title: "Hintal",
+    category: "Brand Visibility & Digital Infrastructure",
+    image: "/hintal_cropped.png",
+    description: "Building brand visibility and robust digital infrastructure for a global consulting firm.",
+    url: "https://www.hintal.com/",
+    gradient: "bg-gradient-to-br from-purple-900/90 via-indigo-900/85 to-zinc-900/80",
   },
 ];
 
-const services = [
+const blogs = [
   {
-    title: "Brand Strategy",
-    description:
-      "Positioning, identity, and visual direction that makes your startup unforgettable.",
-    icon: "🎯",
-  },
-  {
-    title: "Performance Marketing",
-    description:
-      "Data-driven campaigns across Google, Meta, and LinkedIn that deliver measurable ROI.",
-    icon: "📊",
-  },
-  {
-    title: "SEO & Content",
-    description:
-      "Technical SEO, keyword strategy, and content that drives organic growth consistently.",
-    icon: "🔍",
-  },
-  {
-    title: "Social Media",
-    description:
-      "Community building, content creation, and engagement strategies that spark conversations.",
-    icon: "💬",
+    title: "Recruitment Automation",
+    category: "Thought Leadership & Content Strategy",
+    image: "/recruitment_automation.png",
+    description: "Sharing insights on how automation can optimize recruitment funnels and improve talent acquisition efficiency.",
+    url: "https://www.linkedin.com/posts/ai-selekt_recruitment-hiring-talentacquisition-activity-7399401534221860864-AWOW?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEpE8XABHBdPJcSKaBJEMy9LPV8OvWMIEVA",
+    gradient: "bg-gradient-to-br from-orange-900/90 via-red-900/85 to-zinc-900/80",
   },
 ];
 
-const stats = [
-  { value: "3.2x", label: "Average ROAS" },
-  { value: "280%", label: "Organic Traffic Growth" },
-  { value: "15+", label: "Brands Served" },
-  { value: "45%", label: "Higher Conversions" },
+const socialMedia = {
+  instagram: [
+    { handle: "@aiselekt", url: "https://www.instagram.com/aiselekt" },
+    { handle: "@applycup", url: "https://www.instagram.com/applycup" },
+  ],
+  linkedin: [
+    { name: "Applycup", url: "https://www.linkedin.com/company/applycup" },
+    { name: "AI Selekt", url: "https://www.linkedin.com/company/aiselekt" },
+  ],
+};
+
+const tools = [
+  {
+    category: "Creative & Design",
+    icon: Palette,
+    items: [
+      { name: "Canva", icon: SiCanva },
+      { name: "Figma", icon: SiFigma },
+      { name: "Affinity", icon: SiAffinity },
+    ],
+  },
+  {
+    category: "Digital Marketing",
+    icon: Megaphone,
+    items: [
+      { name: "Meta Ads Manager", icon: SiMeta },
+      { name: "LinkedIn Ads", icon: SiLinkedin },
+      { name: "Google Ads", icon: SiGoogleads },
+    ],
+  },
+  {
+    category: "Social Media",
+    icon: Smartphone,
+    items: [
+      { name: "Instagram", icon: SiInstagram },
+      { name: "Facebook", icon: SiFacebook },
+      { name: "LinkedIn", icon: SiLinkedin },
+      { name: "Twitter (X)", icon: SiX },
+    ],
+  },
+  {
+    category: "SEO, Analytics & CRM",
+    icon: BarChart3,
+    items: [
+      { name: "Google Search Console", icon: SiGooglesearchconsole },
+      { name: "Google AdSense", icon: SiGoogleadsense },
+      { name: "SEMrush", icon: SiSemrush },
+      { name: "HubSpot", icon: SiHubspot },
+    ],
+  },
+  {
+    category: "Technical & Workflow",
+    icon: Terminal,
+    items: [
+      { name: "VS Code", icon: VscVscode },
+      { name: "Antigravity", icon: Rocket },
+    ],
+  },
+  {
+    category: "Reporting",
+    icon: FileText,
+    items: [
+      { name: "Microsoft Word", icon: FaMicrosoft },
+      { name: "Microsoft PowerPoint", icon: FaMicrosoft },
+      { name: "Microsoft Excel", icon: FaMicrosoft },
+    ],
+  },
 ];
+
+
+
+const skills = [
+  {
+    category: "Digital Marketing Skills",
+    items: [
+      "Social Media Marketing",
+      "Content Creation & Planning",
+      "SEO (Search Engine Optimization)",
+      "SEM / Google Ads",
+      "Meta Ads",
+      "Email Marketing",
+      "Google Analytics / GA4",
+      "Content Calendar Management",
+    ],
+  },
+  {
+    category: "Brand Management Skills",
+    items: [
+      "Brand Strategy & Positioning",
+      "Brand Identity Development",
+      "Tone of Voice & Messaging",
+      "Competitor & Market Research",
+      "Campaign Planning & Execution",
+      "Audience & Consumer Insights",
+    ],
+  },
+  {
+    category: "Soft Skills",
+    items: [
+      "Storytelling",
+      "Creative Thinking",
+      "Data Driven Decision Making",
+      "Project Management",
+      "Cross functional Collaboration",
+    ],
+  },
+];
+
+
+
+
 
 export default function Home() {
   const [aboutOpen, setAboutOpen] = useState(false);
+  const [creativeOpen, setCreativeOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const heroOpacity = useTransform(scrollYProgress, [0, 0.15], [1, 0]);
   const heroScale = useTransform(scrollYProgress, [0, 0.15], [1, 0.95]);
@@ -115,6 +212,7 @@ export default function Home() {
     <>
       <Navbar />
       <AboutModal isOpen={aboutOpen} onClose={() => setAboutOpen(false)} />
+      <CreativeWorkModal isOpen={creativeOpen} onClose={() => setCreativeOpen(false)} />
 
       {/* ─── HERO ─── */}
       <motion.section
@@ -127,13 +225,11 @@ export default function Home() {
 
         <div className="relative max-w-6xl mx-auto w-full">
           <StaggerContainer staggerDelay={0.15}>
-            <AnimatedSection as="h2" variant="fadeUp" className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[6.5rem] font-bold leading-[0.95] tracking-tight text-zinc-900 mb-8">
-              Your shortcut
+            <AnimatedSection as="h2" variant="fadeUp" className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[6rem] font-bold leading-[0.95] tracking-tight text-zinc-900 mb-8">
+              Good ideas are worthless
               <br />
-              to a brand that connects
-              <br />
-              meaning with{" "}
-              <span className="italic font-normal text-zinc-600">feeling.</span>
+              without <span className="text-zinc-400">structure.</span>
+
             </AnimatedSection>
 
             <AnimatedSection
@@ -142,7 +238,7 @@ export default function Home() {
               className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 mt-8"
             >
               <p className="text-sm text-zinc-500 max-w-xs leading-relaxed">
-                for early-stage tech startups that need direction and identity
+                I work at the intersection of brand strategy and marketing execution, bringing structure to every idea.
               </p>
               <div className="flex flex-wrap items-center gap-4">
                 {industries.map((ind) => (
@@ -172,182 +268,6 @@ export default function Home() {
         </div>
       </motion.section>
 
-      {/* ─── PORTFOLIO GRID ─── */}
-      <section id="work" className="py-24 px-6 lg:px-16 xl:px-24">
-        <div className="max-w-7xl mx-auto">
-          <AnimatedSection className="mb-16">
-            <span className="text-sm font-medium text-zinc-400 tracking-widest uppercase mb-4 block">
-              Selected Work
-            </span>
-            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-zinc-900 leading-tight">
-              Campaigns that convert.
-              <br />
-              <span className="text-zinc-400">Brands that stick.</span>
-            </h2>
-          </AnimatedSection>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {projects.map((project, i) => (
-              <AnimatedSection
-                key={project.title}
-                variant="fadeUp"
-                delay={i * 0.1}
-              >
-                <motion.div
-                  className="group relative overflow-hidden rounded-2xl cursor-pointer"
-                  whileHover={{ y: -6 }}
-                  transition={{ duration: 0.3, ease: "easeOut" }}
-                >
-                  <div
-                    className={`relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-gradient-to-br ${project.gradient} p-8 flex flex-col justify-between`}
-                  >
-                    {/* Icon */}
-                    <span className="text-5xl">{project.icon}</span>
-
-                    {/* Content overlay */}
-                    <div className="relative z-10">
-                      <span className="inline-block rounded-full bg-white/20 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm mb-2">
-                        {project.category}
-                      </span>
-                      <h3 className="text-xl font-bold text-white mb-1">
-                        {project.title}
-                      </h3>
-                      <p className="text-sm text-white/80 leading-relaxed">
-                        {project.description}
-                      </p>
-                    </div>
-
-                    {/* Hover shimmer */}
-                    <div className="absolute inset-0 bg-white/0 group-hover:bg-white/10 transition-colors duration-500" />
-
-                    {/* Arrow indicator */}
-                    <div className="absolute top-6 right-6 rounded-full bg-white/20 p-2 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 backdrop-blur-sm">
-                      <ArrowRight size={16} className="text-white" />
-                    </div>
-                  </div>
-                </motion.div>
-              </AnimatedSection>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── SERVICES / PROCESS ─── */}
-      <section id="services" className="py-24 px-6 lg:px-16 xl:px-24 bg-zinc-950 text-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid gap-16 lg:grid-cols-2 lg:gap-24">
-            {/* Left: tagline row + heading */}
-            <div>
-              <AnimatedSection>
-                <div className="flex flex-wrap gap-3 mb-8">
-                  {["Earn trust", "Win hearts", "Raise rounds", "Move faster", "Spark excitement"].map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-zinc-700 px-4 py-1.5 text-xs font-medium text-zinc-400 hover:text-white hover:border-zinc-500 transition-colors cursor-default"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </AnimatedSection>
-
-              <AnimatedSection>
-                <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] mb-8">
-                  Brand ready in{" "}
-                  <span className="italic font-normal text-zinc-400">
-                    two weeks
-                  </span>
-                  <br />
-                  or continuously loved.
-                </h2>
-              </AnimatedSection>
-
-              <AnimatedSection delay={0.2}>
-                <p className="text-zinc-400 leading-relaxed mb-6 max-w-lg">
-                  For founders and startups who want high-quality marketing delivered fast.
-                  A brand that will make you understandable, trustworthy, and memorable
-                  at a fraction of agency cost.
-                </p>
-                <LinkButton
-                  href="#contact"
-                  className="bg-white text-zinc-900 hover:bg-zinc-200"
-                  size="default"
-                >
-                  Process + Pricing
-                </LinkButton>
-              </AnimatedSection>
-
-              {/* Why choose me */}
-              <AnimatedSection delay={0.3} className="mt-12">
-                <h4 className="text-sm font-semibold text-zinc-300 mb-4">
-                  Why founders choose me
-                </h4>
-                <div className="space-y-3 text-sm text-zinc-400">
-                  <p>
-                    → <span className="text-white font-medium">Hands-on executor.</span>{" "}
-                    One person across all channels for total consistency.
-                  </p>
-                  <p>
-                    → <span className="text-white font-medium">Data-driven.</span>{" "}
-                    Every decision backed by analytics, every campaign optimized.
-                  </p>
-                  <p>
-                    → <span className="text-white font-medium">Multi-industry.</span>{" "}
-                    SaaS, fintech, e-commerce — proven across verticals.
-                  </p>
-                  <p>
-                    → <span className="text-white font-medium">Full-stack marketer.</span>{" "}
-                    From SEO to paid ads to brand strategy, all under one roof.
-                  </p>
-                </div>
-              </AnimatedSection>
-            </div>
-
-            {/* Right: Services grid */}
-            <div>
-              <StaggerContainer staggerDelay={0.12} className="grid gap-6 sm:grid-cols-2">
-                {services.map((service) => (
-                  <AnimatedSection key={service.title} variant="fadeUp">
-                    <div className="group rounded-2xl border border-zinc-800 p-6 hover:border-zinc-600 transition-all duration-500 hover:bg-zinc-900/50 h-full">
-                      <span className="text-3xl mb-4 block">{service.icon}</span>
-                      <h3 className="text-lg font-semibold text-white mb-2">
-                        {service.title}
-                      </h3>
-                      <p className="text-sm text-zinc-500 leading-relaxed">
-                        {service.description}
-                      </p>
-                    </div>
-                  </AnimatedSection>
-                ))}
-              </StaggerContainer>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── STATS BAR ─── */}
-      <section className="py-16 px-6 lg:px-16 xl:px-24 border-y border-zinc-100">
-        <div className="max-w-7xl mx-auto">
-          <StaggerContainer
-            staggerDelay={0.1}
-            className="grid grid-cols-2 md:grid-cols-4 gap-8"
-          >
-            {stats.map((stat) => (
-              <AnimatedSection
-                key={stat.label}
-                variant="fadeUp"
-                className="text-center"
-              >
-                <div className="font-serif text-4xl md:text-5xl font-bold text-zinc-900 mb-2">
-                  {stat.value}
-                </div>
-                <div className="text-sm text-zinc-500">{stat.label}</div>
-              </AnimatedSection>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
-
       {/* ─── ABOUT PREVIEW ─── */}
       <section id="about" className="py-24 px-6 lg:px-16 xl:px-24">
         <div className="max-w-7xl mx-auto">
@@ -358,8 +278,14 @@ export default function Home() {
                 {/* Decorative elements */}
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="text-center">
-                    <div className="w-32 h-32 rounded-full bg-gradient-to-br from-zinc-900 to-zinc-700 mx-auto mb-6 flex items-center justify-center">
-                      <span className="text-white text-4xl font-serif font-bold">SJ</span>
+                    <div className="relative w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-4 border-white/20 shadow-xl">
+                      <NextImage
+                        src="/Gemini_Generated_Image_fxsum4fxsum4fxsu.png"
+                        alt="Shubham Jagtap"
+                        fill
+                        className="object-cover"
+                        style={{ objectPosition: "50% 35%" }}
+                      />
                     </div>
                     <p className="text-zinc-600 text-sm font-medium">Shubham Jagtap</p>
                     <p className="text-zinc-400 text-xs mt-1">Pune, India</p>
@@ -369,9 +295,7 @@ export default function Home() {
                 <div className="absolute top-8 left-8 rounded-xl bg-white/80 backdrop-blur-sm p-3 shadow-lg">
                   <p className="text-xs font-semibold text-zinc-900">📍 Pune, India</p>
                 </div>
-                <div className="absolute bottom-8 right-8 rounded-xl bg-white/80 backdrop-blur-sm p-3 shadow-lg">
-                  <p className="text-xs font-semibold text-zinc-900">🎓 B.Sc Agriculture</p>
-                </div>
+
                 <div className="absolute top-1/3 right-6 rounded-xl bg-zinc-900/90 backdrop-blur-sm p-3 shadow-lg">
                   <p className="text-xs font-semibold text-white">🚀 Digital Marketer</p>
                 </div>
@@ -385,27 +309,23 @@ export default function Home() {
                   About Me
                 </span>
                 <h2 className="font-serif text-4xl md:text-5xl font-bold leading-[1.1] text-zinc-900 mb-6">
-                  Experience of a marketer,
+                  Brand strategy.
                   <br />
-                  heart of a maker.
+                  <span className="text-zinc-400">Execution.</span>
                   <br />
-                  <span className="text-zinc-400">Fast, hands-on,</span>
-                  <br />
-                  sleeves rolled up.
+                  Growth.
                 </h2>
               </AnimatedSection>
 
               <AnimatedSection variant="fadeUp" delay={0.2}>
                 <p className="text-zinc-600 leading-relaxed mb-4">
-                  I&apos;m a performance marketing professional with experience in SaaS
-                  product-based businesses, skilled in campaign execution, social media management,
-                  SEO optimization, CRM insights, and brand communication.
+                  I take products from idea → positioning → execution → growth.
+                  Currently a Digital Marketing Executive at Applycup (SaaS) and previously at Digitize.
+                  I am a marketing professional who thinks in systems, not just campaigns.
                 </p>
                 <p className="text-zinc-600 leading-relaxed mb-8">
-                  From coordinating digital marketing projects at Digitize to executing
-                  growth-focused initiatives at Applycup, my strength is bridging the gap
-                  between strategy and execution — turning data into decisions and campaigns
-                  into growth.
+                  My work spans the full spectrum: brand strategy, performance marketing,
+                  SEO, content, and visual direction. I don't just run ads, I build brands that leverage them.
                 </p>
               </AnimatedSection>
 
@@ -419,41 +339,386 @@ export default function Home() {
         </div>
       </section>
 
+
+      {/* ─── PORTFOLIO GRID ─── */}
+      <section id="work" className="py-24 px-6 lg:px-16 xl:px-24">
+        <div className="max-w-7xl mx-auto">
+          <AnimatedSection className="mb-16">
+            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-zinc-900 leading-tight">
+              Featured
+              <br />
+              <span className="text-zinc-400">Projects</span>
+            </h2>
+          </AnimatedSection>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {projects.map((project, i) => (
+              <AnimatedSection
+                key={project.title}
+                variant="fadeUp"
+                delay={i * 0.1}
+              >
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block no-underline"
+                >
+                  <motion.div
+                    className="group relative overflow-hidden rounded-2xl cursor-pointer bg-zinc-900"
+                    whileHover={{ y: -6 }}
+                    transition={{ duration: 0.3, ease: "easeOut" }}
+                  >
+                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
+                      <NextImage
+                        src={project.image}
+                        alt={project.title}
+                        fill
+                        className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div className={`absolute inset-0 z-10 ${project.gradient}`} />
+
+                      <div className="absolute inset-0 p-8 flex flex-col justify-between z-20">
+
+
+                        {/* Content overlay */}
+                        <div>
+                          <span className="inline-block rounded-full bg-white/20 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm mb-2 border border-white/10">
+                            {project.category}
+                          </span>
+                          <h3 className="text-xl font-bold text-white mb-1 drop-shadow-sm">
+                            {project.title}
+                          </h3>
+                          <p className="text-sm text-zinc-200 leading-relaxed drop-shadow-sm line-clamp-2">
+                            {project.description}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Hover shimmer */}
+                      <div className="absolute inset-0 bg-white/0 group-hover:bg-white/5 transition-colors duration-500 z-30" />
+
+                      {/* Arrow + Visit site indicator */}
+                      <div className="absolute top-6 right-6 z-30 rounded-full bg-white/20 px-3 py-2 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 backdrop-blur-sm flex items-center gap-1.5">
+                        <span className="text-xs font-medium text-white">Visit</span>
+                        <ExternalLink size={14} className="text-white" />
+                      </div>
+                    </div>
+                  </motion.div>
+                </a>
+              </AnimatedSection>
+            ))}
+          </div>
+
+          {/* ─── BLOG & CREATIVE WORK SECTION ─── */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-24">
+
+            {/* Left: Blog */}
+            <div>
+              <AnimatedSection className="mb-8">
+                <h2 className="font-serif text-3xl md:text-4xl font-bold text-zinc-900">
+                  Blog <span className="text-zinc-400 font-normal italic text-lg align-middle">Must Read</span>
+                </h2>
+              </AnimatedSection>
+
+              {blogs.map((blog, i) => (
+                <AnimatedSection
+                  key={blog.title}
+                  variant="fadeUp"
+                  delay={i * 0.1}
+                >
+                  <a
+                    href={blog.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block no-underline"
+                  >
+                    <motion.div
+                      className="group relative overflow-hidden rounded-2xl cursor-pointer bg-zinc-900 h-full"
+                      whileHover={{ y: -6 }}
+                      transition={{ duration: 0.3, ease: "easeOut" }}
+                    >
+                      <div className="relative aspect-[2/1] w-full overflow-hidden rounded-2xl">
+                        <NextImage
+                          src={blog.image}
+                          alt={blog.title}
+                          fill
+                          className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div className={`absolute inset-0 z-10 ${blog.gradient}`} />
+
+                        <div className="absolute inset-0 p-6 flex flex-col justify-between z-20">
+                          {/* Content overlay */}
+                          <div>
+                            <span className="inline-block rounded-full bg-white/20 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm mb-2 border border-white/10">
+                              {blog.category}
+                            </span>
+                            <h3 className="text-xl font-bold text-white mb-1 drop-shadow-sm">
+                              {blog.title}
+                            </h3>
+                            <p className="text-sm text-zinc-200 leading-relaxed drop-shadow-sm line-clamp-2">
+                              {blog.description}
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Hover shimmer */}
+                        <div className="absolute inset-0 bg-white/0 group-hover:bg-white/5 transition-colors duration-500 z-30" />
+
+                        {/* Arrow + Visit site indicator */}
+                        <div className="absolute top-6 right-6 z-30 rounded-full bg-white/20 px-3 py-2 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 backdrop-blur-sm flex items-center gap-1.5">
+                          <span className="text-xs font-medium text-white">Read Post</span>
+                          <ExternalLink size={14} className="text-white" />
+                        </div>
+                      </div>
+                    </motion.div>
+                  </a>
+                </AnimatedSection>
+              ))}
+            </div>
+
+            {/* Right: Creative Work */}
+            <div>
+              <AnimatedSection className="mb-8 flex justify-between items-end">
+                <h2 className="font-serif text-3xl md:text-4xl font-bold text-zinc-900">
+                  Creative
+                </h2>
+              </AnimatedSection>
+
+              <AnimatedSection variant="fadeUp" delay={0.2}>
+                <motion.div
+                  onClick={() => setCreativeOpen(true)}
+                  className="group relative overflow-hidden rounded-2xl cursor-pointer bg-zinc-900 h-full aspect-[2/1]" // Match aspect ratio
+                  whileHover={{ y: -6 }}
+                  transition={{ duration: 0.3, ease: "easeOut" }}
+                >
+                  {/* Background Collage or placeholder */}
+                  <div className="absolute inset-0 grid grid-cols-2 gap-1 p-1 opacity-60">
+                    <div className="relative bg-zinc-800/50 rounded-lg overflow-hidden">
+                      <NextImage src="/hirex_i.png" alt="Logo" fill className="object-contain p-4 mix-blend-overlay" />
+                    </div>
+                    <div className="relative bg-zinc-800/50 rounded-lg overflow-hidden">
+                      <NextImage src="/wait no more..png" alt="Flyer" fill className="object-cover opacity-80 mix-blend-overlay" />
+                    </div>
+                    <div className="relative bg-zinc-800/50 rounded-lg overflow-hidden col-span-2">
+                      <NextImage src="/projects/Introducing AI SELEKT_hd (2).mp4" alt="Video Placeholder" fill className="object-cover opacity-60 mix-blend-overlay" unoptimized /> {/* Using video as image placeholder if possible or just rely on gradient */}
+                    </div>
+                  </div>
+
+                  <div className="absolute inset-0 bg-gradient-to-br from-pink-900/90 via-rose-900/85 to-zinc-900/80 z-10" />
+
+                  <div className="absolute inset-0 p-6 flex flex-col justify-between z-20">
+                    <div>
+                      <span className="inline-block rounded-full bg-white/20 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm mb-2 border border-white/10">
+                        Design & Media
+                      </span>
+                      <h3 className="text-xl font-bold text-white mb-1 drop-shadow-sm">
+                        Creative Portfolio
+                      </h3>
+                      <p className="text-sm text-zinc-200 leading-relaxed drop-shadow-sm">
+                        A curated collection of brand identities, marketing collateral, flyers, and video campaigns.
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Hover shimmer */}
+                  <div className="absolute inset-0 bg-white/0 group-hover:bg-white/5 transition-colors duration-500 z-30" />
+
+                  {/* Arrow + Open indicator */}
+                  <div className="absolute top-6 right-6 z-30 rounded-full bg-white/20 px-3 py-2 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 backdrop-blur-sm flex items-center gap-1.5">
+                    <span className="text-xs font-medium text-white">View Gallery</span>
+                    <Palette size={14} className="text-white" />
+                  </div>
+                </motion.div>
+              </AnimatedSection>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+
+
+
+
+
+
+
+
+
+
+      {/* ─── SKILLS ─── */}
+      <section id="skills" className="py-24 px-6 lg:px-16 xl:px-24 bg-zinc-50 border-t border-zinc-100">
+        <div className="max-w-7xl mx-auto">
+          <AnimatedSection className="mb-16">
+            <h2 className="font-serif text-4xl md:text-5xl font-bold text-zinc-900 leading-tight">
+              Skills
+            </h2>
+          </AnimatedSection>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {skills.map((skillGroup, i) => (
+              <AnimatedSection
+                key={skillGroup.category}
+                variant="fadeUp"
+                delay={i * 0.1}
+                className="bg-white p-8 rounded-2xl border border-zinc-100 shadow-sm"
+              >
+                <h3 className="font-bold text-lg text-zinc-900 mb-6">
+                  {skillGroup.category}
+                </h3>
+                <ul className="space-y-3">
+                  {skillGroup.items.map((item) => (
+                    <li key={item} className="flex items-center text-zinc-600 text-sm">
+                      <span className="w-1.5 h-1.5 rounded-full bg-zinc-300 mr-3" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </AnimatedSection>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── TOOLS ─── */}
+      <section id="tools" className="py-24 px-6 lg:px-16 xl:px-24">
+        <div className="max-w-7xl mx-auto">
+          <AnimatedSection className="mb-16">
+            <h2 className="font-serif text-4xl md:text-5xl font-bold text-zinc-900 leading-tight">
+              Tools &
+              <br />
+              <span className="text-zinc-400">Platforms</span>
+            </h2>
+          </AnimatedSection>
+
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-6">
+            {tools.map((toolGroup, i) => (
+              <AnimatedSection
+                key={toolGroup.category}
+                variant="fadeUp"
+                delay={i * 0.1}
+                className="group relative overflow-hidden rounded-2xl bg-zinc-900 p-8"
+              >
+                <div className="absolute top-0 right-0 p-32 bg-gradient-to-br from-zinc-800/50 to-transparent rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
+
+                <h3 className="relative font-bold text-lg text-white mb-6 z-10 flex items-center gap-3">
+                  <toolGroup.icon size={20} className="text-zinc-400" />
+                  {toolGroup.category}
+                </h3>
+                <div className="relative z-10 flex flex-wrap gap-2">
+                  {toolGroup.items.map((item) => (
+                    <span
+                      key={item.name}
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-zinc-800 text-zinc-300 text-xs border border-zinc-700/50 hover:bg-zinc-700 hover:text-white transition-colors"
+                    >
+                      <item.icon size={14} />
+                      {item.name}
+                    </span>
+                  ))}
+                </div>
+              </AnimatedSection>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── SOCIAL MEDIA ─── */}
+      <section className="py-24 px-6 lg:px-16 xl:px-24 bg-zinc-50 border-t border-zinc-100">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-16">
+            {/* Instagram */}
+            <AnimatedSection>
+              <h3 className="font-serif text-3xl font-bold text-zinc-900 mb-8 flex items-center gap-3">
+                <span className="p-2 rounded-lg bg-pink-100 text-pink-600">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  </svg>
+                </span>
+                Instagram Management
+              </h3>
+              <div className="space-y-4">
+                {socialMedia.instagram.map((item) => (
+                  <a
+                    key={item.handle}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between p-6 bg-white rounded-xl border border-zinc-100 hover:border-zinc-200 shadow-sm hover:shadow-md transition-all group"
+                  >
+                    <span className="font-medium text-lg text-zinc-900 group-hover:text-pink-600 transition-colors">
+                      {item.handle}
+                    </span>
+                    <ExternalLink size={18} className="text-zinc-400 group-hover:text-pink-600 transition-colors" />
+                  </a>
+                ))}
+              </div>
+            </AnimatedSection>
+
+            {/* LinkedIn */}
+            <AnimatedSection delay={0.2}>
+              <h3 className="font-serif text-3xl font-bold text-zinc-900 mb-8 flex items-center gap-3">
+                <span className="p-2 rounded-lg bg-blue-100 text-blue-600">
+                  <Linkedin size={24} />
+                </span>
+                LinkedIn Brand Pages
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {socialMedia.linkedin.map((item) => (
+                  <a
+                    key={item.name}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between p-6 bg-white rounded-xl border border-zinc-100 hover:border-zinc-200 shadow-sm hover:shadow-md transition-all group"
+                  >
+                    <span className="font-medium text-zinc-900 group-hover:text-blue-600 transition-colors">
+                      {item.name}
+                    </span>
+                    <ExternalLink size={16} className="text-zinc-400 group-hover:text-blue-600 transition-colors" />
+                  </a>
+                ))}
+              </div>
+            </AnimatedSection>
+          </div>
+        </div>
+      </section>
+
       {/* ─── EXPERIENCE MARQUEE ─── */}
       <section className="py-10 overflow-hidden border-y border-zinc-100 bg-zinc-50">
         <div className="animate-marquee flex whitespace-nowrap gap-12">
           {[...Array(2)].map((_, setIdx) => (
             <div key={setIdx} className="flex gap-12 items-center">
               <span className="text-2xl md:text-3xl font-serif font-bold text-zinc-200">
-                SEO Optimization
+                Strategy before tactics
               </span>
               <span className="text-zinc-300">◆</span>
               <span className="text-2xl md:text-3xl font-serif font-bold text-zinc-200">
-                Performance Marketing
+                Brand before ads
               </span>
               <span className="text-zinc-300">◆</span>
               <span className="text-2xl md:text-3xl font-serif font-bold text-zinc-200">
-                Brand Strategy
+                Research-led execution
               </span>
               <span className="text-zinc-300">◆</span>
               <span className="text-2xl md:text-3xl font-serif font-bold text-zinc-200">
-                Social Media
+                Data-backed decisions
               </span>
               <span className="text-zinc-300">◆</span>
               <span className="text-2xl md:text-3xl font-serif font-bold text-zinc-200">
-                Content Marketing
-              </span>
-              <span className="text-zinc-300">◆</span>
-              <span className="text-2xl md:text-3xl font-serif font-bold text-zinc-200">
-                Google Ads
-              </span>
-              <span className="text-zinc-300">◆</span>
-              <span className="text-2xl md:text-3xl font-serif font-bold text-zinc-200">
-                Meta Ads
-              </span>
-              <span className="text-zinc-300">◆</span>
-              <span className="text-2xl md:text-3xl font-serif font-bold text-zinc-200">
-                Email Marketing
+                Built to grow
               </span>
               <span className="text-zinc-300">◆</span>
             </div>
@@ -472,20 +737,12 @@ export default function Home() {
 
         <div className="relative max-w-4xl mx-auto text-center">
           <AnimatedSection>
-            <span className="text-sm font-medium text-zinc-500 tracking-widest uppercase mb-6 block">
-              Let&apos;s Work Together
-            </span>
-            <h2 className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] mb-8">
-              Ready to build a brand
-              <br />
-              that{" "}
-              <span className="italic font-normal text-zinc-400">
-                actually works?
-              </span>
+            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] mb-8">
+              Let&apos;s Talk Brand & Growth
             </h2>
             <p className="text-zinc-400 text-lg max-w-xl mx-auto mb-12 leading-relaxed">
-              Whether you need a full brand sprint or ongoing marketing support,
-              I&apos;m here to make your startup unforgettable.
+              I bring a mix of strategy, creativity, and execution to every project.
+              Always open to conversations with teams doing meaningful work.
             </p>
           </AnimatedSection>
 
@@ -496,16 +753,17 @@ export default function Home() {
               className="bg-white text-zinc-900 hover:bg-zinc-200 text-base"
             >
               <Mail size={18} className="mr-2" />
-              Start a Conversation
+              Let&apos;s Connect
             </LinkButton>
             <LinkButton
-              href="tel:+917972802869"
+              href="https://www.linkedin.com/in/shubham-jagtap-5803632a9/"
               variant="outline"
               size="lg"
+              isExternal
               className="border-zinc-700 text-zinc-300 hover:bg-zinc-800 hover:border-zinc-600 text-base"
             >
-              <Phone size={18} className="mr-2" />
-              Book a Call
+              <Linkedin size={18} className="mr-2" />
+              View LinkedIn
             </LinkButton>
           </AnimatedSection>
 

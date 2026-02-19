@@ -25,6 +25,51 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
         "Figma", "Affinity"
     ];
 
+    const experience = [
+        {
+            role: "Digital Marketing Executive",
+            company: "Applycup",
+            period: "Nov 2025 to Present",
+            description:
+                "Conducted in depth market and user research for a SaaS product, analyzing customer pain points, competitor positioning, pricing strategies, and market trends to support product marketing decisions. Managed social media presence across platforms, creating and scheduling content to build brand awareness and drive audience engagement. Executed growth focused marketing initiatives across paid campaigns, organic channels, and content led strategies to drive user acquisition and engagement.",
+        },
+        {
+            role: "Digital Marketing Intern",
+            company: "Digitize",
+            period: "Jun 2025 to Sep 2025",
+            description:
+                "Coordinated and supported digital marketing projects across multiple teams, ensuring seamless communication through CRM platforms. Assisted in campaign planning, implementation, and performance monitoring to optimize marketing outcomes. Gained hands on exposure to SEO, social media management, paid ad campaigns, and CRM tools for lead tracking and campaign data analysis.",
+        },
+    ];
+
+    const education = [
+        {
+            degree: "B.Sc. in Agriculture",
+            institution: "VMNKV Parbhani",
+            period: "2021 to 2025 | CGPA: 7.6",
+            description:
+                "Applied marketing thinking to real agricultural products, worked on product marketing strategies, designed branding and promotional plans for food products during UG projects.",
+        },
+    ];
+
+    const certificationsList = [
+        {
+            name: "Master in AI & Performance Driven Practical Digital Marketing",
+            issuer: "Digital Trainee",
+            year: "2025",
+        },
+        {
+            name: "Graphics & Video Editing Using Canva",
+            issuer: "Canva Program",
+            year: null,
+        },
+        {
+            name: "Website Design Using WordPress",
+            issuer: "WordPress Program",
+            year: null,
+        },
+    ];
+
     return (
         <AnimatePresence>
             {isOpen && (
@@ -72,73 +117,88 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
                                 </div>
                             </div>
 
-                            <div className="grid gap-10 md:grid-cols-2">
-                                {/* Left: Bio */}
-                                <div>
-                                    <h3 className="font-serif text-2xl md:text-3xl font-bold leading-snug text-zinc-900 mb-6">
-                                        Performance marketing professional with a passion for brand growth.
-                                        <br />
-                                        Fast, hands-on, results-driven.
-                                    </h3>
+                            <div>
+                                <h3 className="font-serif text-2xl md:text-3xl font-bold leading-snug text-zinc-900 mb-6">
+                                    Brand strategist. Digital marketer.
+                                    <br />
+                                    System builder.
+                                </h3>
 
-                                    <div className="space-y-4 text-zinc-600 leading-relaxed text-[15px]">
-                                        <p>
-                                            I&apos;m a performance marketing professional based in Pune with experience in SaaS,
-                                            product-based businesses, and early-stage startups. I specialize in campaign execution,
-                                            social media management, SEO optimization, CRM insights, and brand communication.
-                                        </p>
-                                        <p>
-                                            From coordinating digital marketing projects across multiple teams at Digitize to
-                                            conducting comprehensive market research at Applycup, I bring a scrappy, hands-on
-                                            approach to every engagement. I believe in data-driven decisions, creative storytelling,
-                                            and building brands that resonate.
-                                        </p>
-                                        <p>
-                                            My strength is bridging the gap between strategy and execution — I&apos;m as comfortable
-                                            crafting a brand positioning document as I am optimizing ad campaigns in Google Ads
-                                            or Meta Business Suite.
-                                        </p>
-                                    </div>
-
-                                    {/* Skills */}
-                                    <div className="mt-8">
-                                        <div className="flex items-center gap-2 mb-4">
-                                            <span className="h-2.5 w-2.5 rounded-full bg-blue-500" />
-                                            <span className="text-sm font-semibold text-zinc-900">Skills & Tools</span>
-                                        </div>
-                                        <div className="flex flex-wrap gap-2">
-                                            {skills.map((skill) => (
-                                                <span
-                                                    key={skill}
-                                                    className="rounded-full border border-zinc-200 px-3 py-1.5 text-xs font-medium text-zinc-600 hover:bg-zinc-100 transition-colors"
-                                                >
-                                                    {skill}
-                                                </span>
-                                            ))}
-                                        </div>
-                                    </div>
+                                <div className="space-y-4 text-zinc-600 leading-relaxed text-[15px]">
+                                    <p>
+                                        My name is Shubham Jagtap. I am a Brand & Digital Marketing professional based in Pune,
+                                        currently driving growth at Applycup (SaaS) and previously at Digitize.
+                                    </p>
+                                    <p>
+                                        I don’t just "do marketing", I build systems that take a brand from an idea to a market leader.
+                                        My scope goes beyond campaigns; I handle brand strategy, user research, performance marketing,
+                                        content ecosystems, and technical growth infrastructure.
+                                    </p>
+                                    <p>
+                                        I believe the best marketing happens at the intersection of deep customer empathy and
+                                        rigorous data execution. Whether it&apos;s crafting a brand&apos;s voice or optimizing a
+                                        conversion funnel, I bring a full stack approach to growth.
+                                    </p>
                                 </div>
+                            </div>
 
-                                {/* Right: Image */}
-                                <div className="relative">
-                                    <div className="aspect-[3/4] relative rounded-2xl overflow-hidden bg-gradient-to-br from-zinc-100 to-zinc-200">
-                                        <Image
-                                            src="/about-photo.jpg"
-                                            alt="Shubham Jagtap"
-                                            fill
-                                            className="object-cover"
-                                        />
-                                    </div>
+                            {/* Experience */}
+                            <div className="mt-12 pt-8 border-t border-zinc-100">
+                                <h4 className="text-sm font-semibold text-zinc-900 mb-6">Experience</h4>
+                                <div className="space-y-8">
+                                    {experience.map((job, i) => (
+                                        <div key={i} className="relative pl-6 border-l border-zinc-200">
+                                            <div className="absolute top-1.5 left-[-5px] w-2.5 h-2.5 rounded-full bg-zinc-300 border-2 border-white" />
+                                            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between mb-1">
+                                                <h5 className="font-bold text-zinc-900 text-[15px]">{job.role}</h5>
+                                                <span className="text-xs font-medium text-zinc-500 bg-zinc-100 px-2 py-0.5 rounded-full">
+                                                    {job.period}
+                                                </span>
+                                            </div>
+                                            <div className="text-sm font-medium text-zinc-700 mb-2">{job.company}</div>
+                                            <p className="text-sm text-zinc-600 leading-relaxed">
+                                                {job.description}
+                                            </p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* Education */}
+                            <div className="mt-12 pt-8 border-t border-zinc-100">
+                                <h4 className="text-sm font-semibold text-zinc-900 mb-6">Education</h4>
+                                <div className="space-y-8">
+                                    {education.map((edu, i) => (
+                                        <div key={i} className="relative pl-6 border-l border-zinc-200">
+                                            <div className="absolute top-1.5 left-[-5px] w-2.5 h-2.5 rounded-full bg-zinc-300 border-2 border-white" />
+                                            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between mb-1">
+                                                <h5 className="font-bold text-zinc-900 text-[15px]">{edu.degree}</h5>
+                                                <span className="text-xs font-medium text-zinc-500 bg-zinc-100 px-2 py-0.5 rounded-full">
+                                                    {edu.period}
+                                                </span>
+                                            </div>
+                                            <div className="text-sm font-medium text-zinc-700 mb-2">{edu.institution}</div>
+                                            <p className="text-sm text-zinc-600 leading-relaxed">
+                                                {edu.description}
+                                            </p>
+                                        </div>
+                                    ))}
                                 </div>
                             </div>
 
                             {/* Certifications */}
                             <div className="mt-12 pt-8 border-t border-zinc-100">
                                 <h4 className="text-sm font-semibold text-zinc-900 mb-4">Certifications</h4>
-                                <div className="space-y-2 text-sm text-zinc-600">
-                                    <p>→ AI & Performance-Driven Digital Marketing Training – Digital Trainee 2025</p>
-                                    <p>→ Graphics & Video Editing Using Canva Program</p>
-                                    <p>→ Website Design Using WordPress Program</p>
+                                <div className="space-y-3">
+                                    {certificationsList.map((cert, i) => (
+                                        <div key={i} className="p-4 rounded-xl bg-zinc-50 border border-zinc-100">
+                                            <h5 className="font-bold text-zinc-900 text-sm mb-1">{cert.name}</h5>
+                                            <div className="flex justify-between items-center text-xs text-zinc-500">
+                                                <span>{cert.issuer}</span>
+                                                {cert.year && <span>{cert.year}</span>}
+                                            </div>
+                                        </div>
+                                    ))}
                                 </div>
                             </div>
 
@@ -147,10 +207,9 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
                                 <h4 className="text-sm font-semibold text-zinc-900 mb-4">Languages</h4>
                                 <div className="grid grid-cols-2 gap-3">
                                     {[
-                                        { lang: "English", level: 90 },
+                                        { lang: "English", level: 100 },
                                         { lang: "Hindi", level: 95 },
                                         { lang: "Marathi", level: 100 },
-                                        { lang: "German", level: 40 },
                                     ].map((item) => (
                                         <div key={item.lang} className="space-y-1.5">
                                             <span className="text-sm text-zinc-700 font-medium">{item.lang}</span>
