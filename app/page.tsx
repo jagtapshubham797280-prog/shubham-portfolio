@@ -481,7 +481,7 @@ export default function Home() {
             <div>
               <AnimatedSection className="mb-8 flex justify-between items-end">
                 <h2 className="font-serif text-3xl md:text-4xl font-bold text-zinc-900">
-                  Creative
+                  Creative <span className="text-zinc-400 font-normal italic text-lg align-middle">Must Explore</span>
                 </h2>
               </AnimatedSection>
 
@@ -517,6 +517,29 @@ export default function Home() {
                       </h3>
                       <p className="text-sm text-zinc-200 leading-relaxed drop-shadow-sm">
                         A curated collection of brand identities, marketing collateral, flyers, and video campaigns.
+                      </p>
+                      <p className="text-xs text-zinc-300/80 leading-relaxed mt-3 drop-shadow-sm">
+                        60+ social media creatives, ads, brochures, logo's and decks created. For a deeper look at my work, check{" "}
+                        <a
+                          href="https://www.instagram.com/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="underline underline-offset-2 text-white/80 hover:text-white"
+                        >
+                          Instagram
+                        </a>{" "}
+                        &amp;{" "}
+                        <a
+                          href="https://www.linkedin.com/in/shubham-jagtap-5803632a9/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="underline underline-offset-2 text-white/80 hover:text-white"
+                        >
+                          LinkedIn
+                        </a>
+                        .
                       </p>
                     </div>
                   </div>
