@@ -248,24 +248,25 @@ export default function Home() {
             </AnimatedSection>
           </StaggerContainer>
 
-          {/* Scroll indicator */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.5 }}
-            className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-          >
-            <span className="text-xs text-zinc-400 tracking-widest uppercase">
-              Scroll
-            </span>
-            <motion.div
-              animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity }}
-            >
-              <ChevronDown size={20} className="text-zinc-400" />
-            </motion.div>
-          </motion.div>
         </div>
+
+        {/* Scroll indicator — anchored to the bottom of the full hero section */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.5 }}
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        >
+          <span className="text-xs text-zinc-400 tracking-widest uppercase">
+            Scroll
+          </span>
+          <motion.div
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity }}
+          >
+            <ChevronDown size={20} className="text-zinc-400" />
+          </motion.div>
+        </motion.div>
       </motion.section>
 
       {/* ─── ABOUT PREVIEW ─── */}
@@ -672,7 +673,7 @@ export default function Home() {
                 </span>
                 Instagram Management
               </h3>
-              <div className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {socialMedia.instagram.map((item) => (
                   <a
                     key={item.handle}

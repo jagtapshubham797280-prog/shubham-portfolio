@@ -110,9 +110,9 @@ export default function CreativeWorkModal({ isOpen, onClose }: CreativeWorkModal
                                         </div>
                                         <div>
                                             <h4 className="font-bold text-zinc-900 mb-0.5">Applycup Solutions</h4>
-                                            <p className="text-xs text-zinc-500 mb-2 font-medium">SaaS Growth & Marketing Platform</p>
+                                            <p className="text-xs text-zinc-500 mb-2 font-medium">Hiring Solutions & Recruitment Company</p>
                                             <p className="text-sm text-zinc-600 leading-relaxed">
-                                                Applycup's identity is rooted in growth and trust. The upward arrow embedded in the "A" immediately communicates ambition and aspiration, a brand built to take businesses higher. Teal reflects trust, clarity, and long term thinking, while gold signals premium quality and ambition. The clean, modern typeface keeps the brand approachable yet professional, ideal for a SaaS platform focused on sustainable business growth.
+                                                Applycup's identity is rooted in growth and trust. The upward arrow embedded in the "A" immediately communicates ambition and aspiration. A brand built to take businesses and careers higher. It is not decoration; it is direction, a visual commitment to always moving forward, always reaching further. Every candidate placed, every role filled, is another arrow pointed upward. Teal anchors the brand in trust, clarity, and long term thinking. Qualities every recruitment partner must earn before they can claim. It speaks to the companies who need reliability and the candidates who need confidence in the hands guiding their next step.
                                             </p>
                                         </div>
                                     </div>
