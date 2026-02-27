@@ -80,6 +80,14 @@ const projects = [
 
 const blogs = [
   {
+    title: "The Hiring Problem Nobody Talks About",
+    category: "AI & Future of Work",
+    image: "/hiring_ai_blog_cover.png",
+    description: "Every year, companies lose billions not because they can't find IT talent, but because the process of finding it is fundamentally broken. Real data. Real industries. Real solutions.",
+    url: "https://www.linkedin.com/pulse/hiring-problem-nobody-talks-how-ai-finally-solving-hirex-it-c6eff",
+    gradient: "bg-gradient-to-br from-blue-900/90 via-cyan-900/85 to-zinc-900/80",
+  },
+  {
     title: "Recruitment Automation",
     category: "Thought Leadership & Content Strategy",
     image: "/recruitment_automation.png",
@@ -422,60 +430,62 @@ export default function Home() {
                 </h2>
               </AnimatedSection>
 
-              {blogs.map((blog, i) => (
-                <AnimatedSection
-                  key={blog.title}
-                  variant="fadeUp"
-                  delay={i * 0.1}
-                >
-                  <a
-                    href={blog.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block no-underline"
+              <div className="flex flex-col gap-6">
+                {blogs.map((blog, i) => (
+                  <AnimatedSection
+                    key={blog.title}
+                    variant="fadeUp"
+                    delay={i * 0.1}
                   >
-                    <motion.div
-                      className="group relative overflow-hidden rounded-2xl cursor-pointer bg-zinc-900 h-full"
-                      whileHover={{ y: -6 }}
-                      transition={{ duration: 0.3, ease: "easeOut" }}
+                    <a
+                      href={blog.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block no-underline"
                     >
-                      <div className="relative aspect-[2/1] w-full overflow-hidden rounded-2xl">
-                        <NextImage
-                          src={blog.image}
-                          alt={blog.title}
-                          fill
-                          className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                        />
-                        <div className={`absolute inset-0 z-10 ${blog.gradient}`} />
+                      <motion.div
+                        className="group relative overflow-hidden rounded-2xl cursor-pointer bg-zinc-900 h-full"
+                        whileHover={{ y: -6 }}
+                        transition={{ duration: 0.3, ease: "easeOut" }}
+                      >
+                        <div className="relative aspect-[2/1] w-full overflow-hidden rounded-2xl">
+                          <NextImage
+                            src={blog.image}
+                            alt={blog.title}
+                            fill
+                            className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                          />
+                          <div className={`absolute inset-0 z-10 ${blog.gradient}`} />
 
-                        <div className="absolute inset-0 p-6 flex flex-col justify-between z-20">
-                          {/* Content overlay */}
-                          <div>
-                            <span className="inline-block rounded-full bg-white/20 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm mb-2 border border-white/10">
-                              {blog.category}
-                            </span>
-                            <h3 className="text-xl font-bold text-white mb-1 drop-shadow-sm">
-                              {blog.title}
-                            </h3>
-                            <p className="text-sm text-zinc-200 leading-relaxed drop-shadow-sm line-clamp-2">
-                              {blog.description}
-                            </p>
+                          <div className="absolute inset-0 p-6 flex flex-col justify-between z-20">
+                            {/* Content overlay */}
+                            <div>
+                              <span className="inline-block rounded-full bg-white/20 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm mb-2 border border-white/10">
+                                {blog.category}
+                              </span>
+                              <h3 className="text-xl font-bold text-white mb-1 drop-shadow-sm">
+                                {blog.title}
+                              </h3>
+                              <p className="text-sm text-zinc-200 leading-relaxed drop-shadow-sm line-clamp-2">
+                                {blog.description}
+                              </p>
+                            </div>
+                          </div>
+
+                          {/* Hover shimmer */}
+                          <div className="absolute inset-0 bg-white/0 group-hover:bg-white/5 transition-colors duration-500 z-30" />
+
+                          {/* Arrow + Visit site indicator */}
+                          <div className="absolute top-6 right-6 z-30 rounded-full bg-white/20 px-3 py-2 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 backdrop-blur-sm flex items-center gap-1.5">
+                            <span className="text-xs font-medium text-white">Read Post</span>
+                            <ExternalLink size={14} className="text-white" />
                           </div>
                         </div>
-
-                        {/* Hover shimmer */}
-                        <div className="absolute inset-0 bg-white/0 group-hover:bg-white/5 transition-colors duration-500 z-30" />
-
-                        {/* Arrow + Visit site indicator */}
-                        <div className="absolute top-6 right-6 z-30 rounded-full bg-white/20 px-3 py-2 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 backdrop-blur-sm flex items-center gap-1.5">
-                          <span className="text-xs font-medium text-white">Read Post</span>
-                          <ExternalLink size={14} className="text-white" />
-                        </div>
-                      </div>
-                    </motion.div>
-                  </a>
-                </AnimatedSection>
-              ))}
+                      </motion.div>
+                    </a>
+                  </AnimatedSection>
+                ))}
+              </div>
             </div>
 
             {/* Right: Creative Work */}
