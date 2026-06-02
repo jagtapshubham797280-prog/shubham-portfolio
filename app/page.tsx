@@ -282,25 +282,20 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-20 items-center">
             {/* Left: Photo/gradient */}
-            <AnimatedSection variant="slideLeft">
-              <div className="relative aspect-[4/5] rounded-3xl overflow-hidden bg-gradient-to-br from-zinc-100 via-zinc-200 to-zinc-300">
-                {/* Decorative elements */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="relative w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-4 border-white/20 shadow-xl">
-                      <NextImage
-                        src="/Gemini_Generated_Image_fxsum4fxsum4fxsu.png"
-                        alt="Shubham Jagtap"
-                        fill
-                        className="object-cover"
-                        style={{ objectPosition: "50% 35%" }}
-                      />
-                    </div>
-                    <p className="text-zinc-600 text-sm font-medium">Shubham Jagtap</p>
-                    <p className="text-zinc-400 text-xs mt-1">Pune, India</p>
-                  </div>
-                </div>
-                {/* Floating badges */}
+            <AnimatedSection variant="slideLeft" className="h-full">
+              <div className="relative aspect-[4/5] rounded-3xl overflow-hidden bg-zinc-100 shadow-2xl group">
+                <NextImage
+                  src="/20250321_093203.jpg"
+                  alt="Shubham Jagtap"
+                  fill
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  priority
+                />
+                
+                {/* Visual Overlays for depth */}
+                <div className="absolute inset-0 bg-gradient-to-t from-zinc-900/20 via-transparent to-transparent opacity-60" />
+
+                {/* Floating badges - Restored to previous style */}
                 <div className="absolute top-8 left-8 rounded-xl bg-white/80 backdrop-blur-sm p-3 shadow-lg">
                   <p className="text-xs font-semibold text-zinc-900">📍 Pune, India</p>
                 </div>
@@ -308,6 +303,9 @@ export default function Home() {
                 <div className="absolute top-1/3 right-6 rounded-xl bg-zinc-900/90 backdrop-blur-sm p-3 shadow-lg">
                   <p className="text-xs font-semibold text-white">🚀 Digital Marketer</p>
                 </div>
+                
+                {/* Subtle border overlay */}
+                <div className="absolute inset-0 rounded-3xl border border-black/5 pointer-events-none" />
               </div>
             </AnimatedSection>
 
@@ -329,7 +327,7 @@ export default function Home() {
               <AnimatedSection variant="fadeUp" delay={0.2}>
                 <p className="text-zinc-600 leading-relaxed mb-4">
                   I take products from idea → positioning → execution → growth.
-                  Currently a Digital Marketing Executive at Applycup (SaaS) and previously at Digitize.
+                  Currently a Paid Media Trainee at Amura Marketing Technologies and previously at Applycup (SaaS).
                   I am a marketing professional who thinks in systems, not just campaigns.
                 </p>
                 <p className="text-zinc-600 leading-relaxed mb-8">
@@ -490,16 +488,38 @@ export default function Home() {
 
             {/* Right: Creative Work */}
             <div>
-              <AnimatedSection className="mb-8 flex justify-between items-end">
-                <h2 className="font-serif text-3xl md:text-4xl font-bold text-zinc-900">
-                  Creative <span className="text-zinc-400 font-normal italic text-lg align-middle">Must Explore</span>
-                </h2>
+              <AnimatedSection className="mb-8 flex justify-between items-end relative">
+                <div className="relative inline-flex items-center gap-4">
+                  <h2 className="font-serif text-3xl md:text-4xl font-bold text-zinc-900">
+                    Creative <span className="text-zinc-400 font-normal italic text-lg align-middle">Must Explore</span>
+                  </h2>
+                  
+                  {/* Hand-sketched arrow - positioned relatively with a left margin to avoid overlap */}
+                  <motion.div 
+                    initial={{ opacity: 0, x: -10, y: -5, rotate: -5 }}
+                    whileInView={{ opacity: 1, x: 0, y: 0, rotate: 0 }}
+                    transition={{ delay: 0.8, duration: 1, ease: "easeOut" }}
+                    className="hidden lg:block pointer-events-none select-none absolute -right-24 bottom-0 translate-y-1/2"
+                  >
+                    <svg width="100" height="60" viewBox="0 0 100 60" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-zinc-300">
+                      <path 
+                        d="M10 10C25 10 45 15 55 40M55 40L48 37M55 40L53 32" 
+                        stroke="currentColor" 
+                        strokeWidth="2" 
+                        strokeLinecap="round" 
+                        strokeLinejoin="round"
+                        className="opacity-70"
+                      />
+                      <text x="5" y="55" className="text-[10px] font-sans italic fill-zinc-400 uppercase tracking-widest font-medium">worth clicking</text>
+                    </svg>
+                  </motion.div>
+                </div>
               </AnimatedSection>
 
               <AnimatedSection variant="fadeUp" delay={0.2}>
                 <motion.div
                   onClick={() => setCreativeOpen(true)}
-                  className="group relative overflow-hidden rounded-2xl cursor-pointer bg-zinc-900 h-full aspect-[2/1]" // Match aspect ratio
+                  className="group relative overflow-hidden rounded-2xl cursor-pointer bg-zinc-900 h-full aspect-[2/1] border border-white/5 ring-1 ring-white/10 hover:ring-pink-500/30 transition-all duration-500 shadow-[0_0_20px_rgba(236,72,153,0.05)] hover:shadow-[0_0_30px_rgba(236,72,153,0.15)]"
                   whileHover={{ y: -6 }}
                   transition={{ duration: 0.3, ease: "easeOut" }}
                 >

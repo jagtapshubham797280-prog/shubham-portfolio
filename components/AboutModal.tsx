@@ -27,9 +27,16 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
 
     const experience = [
         {
+            role: "Trainee - Paid Media",
+            company: "Amura Marketing Technologies",
+            period: "May 2026 to Present",
+            description:
+                "Gaining hands-on experience in a dynamic learning environment to cultivate expertise in paid media and analytics. Collaborating with cross-functional teams and leveraging constructive performance feedback to develop essential skills and knowledge for the performance marketing industry.",
+        },
+        {
             role: "Digital Marketing Executive",
             company: "Applycup",
-            period: "Nov 2025 to Present",
+            period: "Nov 2025 to May 2026",
             description:
                 "Conducted in depth market and user research for a SaaS product, analyzing customer pain points, competitor positioning, pricing strategies, and market trends to support product marketing decisions. Managed social media presence across platforms, creating and scheduling content to build brand awareness and drive audience engagement. Executed growth focused marketing initiatives across paid campaigns, organic channels, and content led strategies to drive user acquisition and engagement.",
         },
