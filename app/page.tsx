@@ -656,19 +656,19 @@ export default function Home() {
                 key={toolGroup.category}
                 variant="fadeUp"
                 delay={i * 0.1}
-                className="group relative overflow-hidden rounded-2xl bg-zinc-900 p-8"
+                className="group relative overflow-hidden rounded-2xl bg-zinc-700 border border-zinc-600/50 p-8"
               >
-                <div className="absolute top-0 right-0 p-32 bg-gradient-to-br from-zinc-800/50 to-transparent rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
+                <div className="absolute top-0 right-0 p-32 bg-gradient-to-br from-zinc-600/50 to-transparent rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
 
                 <h3 className="relative font-bold text-lg text-white mb-6 z-10 flex items-center gap-3">
-                  <toolGroup.icon size={20} className="text-zinc-400" />
+                  <toolGroup.icon size={20} className="text-zinc-300" />
                   {toolGroup.category}
                 </h3>
                 <div className="relative z-10 flex flex-wrap gap-2">
                   {toolGroup.items.map((item) => (
                     <span
                       key={item.name}
-                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-zinc-800 text-zinc-300 text-xs border border-zinc-700/50 hover:bg-zinc-700 hover:text-white transition-colors"
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-zinc-600/70 text-zinc-100 text-xs border border-zinc-500/50 hover:bg-zinc-500 hover:text-white transition-colors"
                     >
                       <item.icon size={14} />
                       {item.name}
