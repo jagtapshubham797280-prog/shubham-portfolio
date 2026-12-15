@@ -327,12 +327,12 @@ export default function Home() {
               <AnimatedSection variant="fadeUp" delay={0.2}>
                 <p className="text-zinc-600 leading-relaxed mb-4">
                   I take products from idea → positioning → execution → growth.
-                  Currently a Paid Media Trainee at Amura Marketing Technologies and previously at Applycup (SaaS).
-                  I am a marketing professional who thinks in systems, not just campaigns.
+                  Currently a Paid Media Executive at DVIO Digital and previously at Amura Marketing Technologies and Applycup (SaaS).
+                  I combine paid media strategy, market research, and performance analysis to drive measurable digital growth across EdTech, SaaS, and B2B/B2C brands.
                 </p>
                 <p className="text-zinc-600 leading-relaxed mb-8">
-                  My work spans the full spectrum: brand strategy, performance marketing,
-                  SEO, content, and visual direction. I don't just run ads, I build brands that leverage them.
+                  My work spans full-funnel performance marketing across Google, Meta, LinkedIn, and TikTok Ads,
+                  international market expansion, SEO, and brand strategy. I don&apos;t just run ads, I build structured systems that scale them.
                 </p>
               </AnimatedSection>
 

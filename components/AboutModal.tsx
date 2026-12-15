@@ -27,11 +27,18 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
 
     const experience = [
         {
-            role: "Trainee - Paid Media",
-            company: "Amura Marketing Technologies",
-            period: "May 2026 to Present",
+            role: "Paid Media Executive",
+            company: "DVIO Digital",
+            period: "Nov 2026 to Present",
             description:
-                "Gaining hands-on experience in a dynamic learning environment to cultivate expertise in paid media and analytics. Collaborating with cross-functional teams and leveraging constructive performance feedback to develop essential skills and knowledge for the performance marketing industry.",
+                "Developing paid media strategies for EdTech and SaaS clients, aligning channel selection and campaign priorities with customer acquisition objectives. Advising clients on international market opportunities by assessing target regions, audience characteristics, and potential for expansion. Managing around US$180,000 in combined monthly advertising spend across two client accounts on Google Ads, Meta Ads, LinkedIn Ads, and TikTok Ads, while analysing campaign performance and optimising targeting, budgets, and conversion strategies to improve cost per lead (CPL).",
+        },
+        {
+            role: "Paid Media Trainee",
+            company: "Amura Marketing Technologies",
+            period: "May 2026 to Nov 2026",
+            description:
+                "Executed full-funnel paid media campaigns for clients across real estate, engineering services, SaaS, EdTech, and manufacturing, covering B2B, B2C, and D2C audiences. Worked with a monthly budget of US$11,500 across client accounts, using audience insights and conversion tracking to guide spend. Contributed to real estate campaign optimisation over a 30-day period, achieving a 30% reduction in cost per lead and a 34% increase in click-through rate.",
         },
         {
             role: "Digital Marketing Executive",
@@ -61,18 +68,28 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
 
     const certificationsList = [
         {
-            name: "Master in AI & Performance Driven Practical Digital Marketing",
-            issuer: "Digital Trainee",
-            year: "2025",
-        },
-        {
-            name: "Graphics & Video Editing Using Canva",
-            issuer: "Canva Program",
+            name: "Google Ads Search and Display Certification",
+            issuer: "Google",
             year: null,
         },
         {
-            name: "Website Design Using WordPress",
-            issuer: "WordPress Program",
+            name: "Google Analytics Certification",
+            issuer: "Google",
+            year: null,
+        },
+        {
+            name: "LinkedIn Marketing Measurement Certification",
+            issuer: "LinkedIn",
+            year: null,
+        },
+        {
+            name: "LinkedIn Advertising Fundamentals Certification",
+            issuer: "LinkedIn",
+            year: null,
+        },
+        {
+            name: "AI-Powered and Performance-Driven Digital Marketing Training",
+            issuer: "Digital Trainee",
             year: null,
         },
     ];
@@ -133,18 +150,18 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
 
                                 <div className="space-y-4 text-zinc-600 leading-relaxed text-[15px]">
                                     <p>
-                                        My name is Shubham Jagtap. I am a Brand & Digital Marketing professional based in Pune,
-                                        currently driving growth at Applycup (SaaS) and previously at Digitize.
+                                        My name is Shubham Jagtap. I am a Paid Media &amp; Digital Marketing professional based in Pune,
+                                        currently working as a Paid Media Executive at DVIO Digital and previously at Amura Marketing Technologies and Applycup (SaaS).
                                     </p>
                                     <p>
-                                        I don’t just "do marketing", I build systems that take a brand from an idea to a market leader.
-                                        My scope goes beyond campaigns; I handle brand strategy, user research, performance marketing,
-                                        content ecosystems, and technical growth infrastructure.
+                                        With a background in agricultural economics, marketing, and finance, I combine analytical
+                                        thinking with hands-on experience in paid media strategy, market research, client consultation,
+                                        and performance analysis across EdTech, SaaS, real estate, and B2B/B2C/D2C sectors.
                                     </p>
                                     <p>
-                                        I believe the best marketing happens at the intersection of deep customer empathy and
-                                        rigorous data execution. Whether it&apos;s crafting a brand&apos;s voice or optimizing a
-                                        conversion funnel, I bring a full stack approach to growth.
+                                        From managing large-scale multi-channel ad budgets across Google, Meta, LinkedIn, and TikTok Ads
+                                        to advising brands on international market expansion, I build structured growth systems that
+                                        turn insights into measurable acquisition and conversion results.
                                     </p>
                                 </div>
                             </div>
