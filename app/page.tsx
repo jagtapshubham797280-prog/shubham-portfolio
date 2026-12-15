@@ -38,6 +38,8 @@ import {
   SiGoogleadsense,
   SiSemrush,
   SiHubspot,
+  SiTiktok,
+  SiSnapchat,
 } from "react-icons/si";
 import { VscVscode } from "react-icons/vsc";
 import { FaMicrosoft } from "react-icons/fa";
@@ -125,6 +127,8 @@ const tools = [
       { name: "Meta Ads Manager", icon: SiMeta },
       { name: "LinkedIn Ads", icon: SiLinkedin },
       { name: "Google Ads", icon: SiGoogleads },
+      { name: "TikTok Ads", icon: SiTiktok },
+      { name: "Snapchat Ads", icon: SiSnapchat },
     ],
   },
   {
